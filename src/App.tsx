@@ -14,7 +14,7 @@ import { useEffect } from "react";
 import { cacheManager } from "./utils/cacheManager";
 
 // App version - increment this when deploying updates
-const APP_VERSION = '2.0.2';
+const APP_VERSION = '2.1.0';
 
 function App() {
   useEffect(() => {

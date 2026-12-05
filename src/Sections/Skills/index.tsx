@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaCode, FaServer, FaDatabase, FaTools, FaCloud, FaJava, FaAws } from "react-icons/fa";
-import { SiSpring, SiSpringboot, SiJavascript, SiTypescript, SiReact, SiNodedotjs, SiMongodb, SiPostgresql, SiMysql, SiRedis, SiDocker, SiKubernetes, SiGithub, SiGitlab, SiJira, SiConfluence, SiPostman, SiSwagger, SiIntellijidea, SiEclipseide, SiVsco, SiQuarkus, SiApachekafka, SiRabbitmq, SiVim, SiLinux, SiUbuntu } from "react-icons/si";
+import { FaCode, FaServer, FaDatabase, FaTools, FaCloud, FaJava, FaAws, FaRobot, FaBrain, FaShieldAlt } from "react-icons/fa";
+import { SiSpring, SiSpringboot, SiJavascript, SiTypescript, SiReact, SiNodedotjs, SiMongodb, SiPostgresql, SiMysql, SiRedis, SiDocker, SiKubernetes, SiGithub, SiGitlab, SiJira, SiConfluence, SiPostman, SiSwagger, SiIntellijidea, SiEclipseide, SiVsco, SiQuarkus, SiApachekafka, SiRabbitmq, SiVim, SiLinux, SiUbuntu, SiPython, SiFastapi, SiPytorch, SiOnnx, SiOpencv, SiCloudflare, SiTailwindcss, SiPwa, SiHomeassistant, SiCaddy } from "react-icons/si";
 import { BsLightbulb, BsPeople, BsChatDots, BsLightningCharge, BsCheckCircle, BsBook, BsRocketTakeoff, BsGraphUp, BsClock, BsHeart } from "react-icons/bs";
 import { useState } from "react";
 import { useStaggerAnimation } from "../../hooks/useScrollAnimation";
@@ -26,9 +26,10 @@ const Skills = () => {
     const categories = [
         { id: "all", name: "All Skills" },
         { id: "backend", name: "Backend" },
-        { id: "frontend", name: "Frontend" },
+        { id: "ai-ml", name: "AI, ML & Edge" },
+        { id: "frontend", name: "Frontend & PWA" },
         { id: "database", name: "Database" },
-        { id: "devops", name: "DevOps" },
+        { id: "devops", name: "DevOps & Homelab" },
         { id: "tools", name: "Tools" }
     ];
 
@@ -44,18 +45,36 @@ const Skills = () => {
                 { name: "Quarkus", icon: <SiQuarkus className="w-6 h-6" style={{ color: "#4695EB" }} /> },
                 { name: "Micronaut", icon: <BsRocketTakeoff className="w-6 h-6" style={{ color: "#FF0000" }} /> },
                 { name: "Node.js", icon: <SiNodedotjs className="w-6 h-6" style={{ color: "#339933" }} /> },
-                { name: "Kafka", icon: <SiApachekafka className="w-6 h-6" style={{ color: "#231F20" }} /> },
-                { name: "RabbitMQ", icon: <SiRabbitmq className="w-6 h-6" style={{ color: "#FF6600" }} /> }
+                { name: "Kafka", icon: <SiApachekafka className="w-6 h-6" style={{ color: "#E2E8F0" }} /> },
+                { name: "RabbitMQ", icon: <SiRabbitmq className="w-6 h-6" style={{ color: "#FF6600" }} /> },
+                { name: "FastAPI", icon: <SiFastapi className="w-6 h-6" style={{ color: "#009688" }} /> }
+            ]
+        },
+        {
+            category: "ai-ml",
+            name: "AI, ML & Edge Systems",
+            icon: <FaRobot className="w-6 h-6 text-pink-400" />,
+            items: [
+                { name: "Python", icon: <SiPython className="w-6 h-6" style={{ color: "#3776AB" }} /> },
+                { name: "PyTorch", icon: <SiPytorch className="w-6 h-6" style={{ color: "#EE4C2C" }} /> },
+                { name: "ONNX Runtime", icon: <SiOnnx className="w-6 h-6" style={{ color: "#005CED" }} /> },
+                { name: "OpenCV Vision", icon: <SiOpencv className="w-6 h-6" style={{ color: "#5C3EE8" }} /> },
+                { name: "Workers AI", icon: <SiCloudflare className="w-6 h-6" style={{ color: "#F38020" }} /> },
+                { name: "Multi-Agent Systems", icon: <FaBrain className="w-6 h-6" style={{ color: "#A855F7" }} /> },
+                { name: "Qdrant / Vector RAG", icon: <FaDatabase className="w-6 h-6" style={{ color: "#22D3EE" }} /> },
+                { name: "Langfuse & Telemetry", icon: <FaShieldAlt className="w-6 h-6" style={{ color: "#34D399" }} /> }
             ]
         },
         {
             category: "frontend",
-            name: "Frontend Development",
+            name: "Frontend & PWA",
             icon: <FaCode className="w-6 h-6 text-purple-400" />,
             items: [
                 { name: "JavaScript", icon: <SiJavascript className="w-6 h-6" style={{ color: "#F7DF1E" }} /> },
                 { name: "TypeScript", icon: <SiTypescript className="w-6 h-6" style={{ color: "#3178C6" }} /> },
-                { name: "React", icon: <SiReact className="w-6 h-6" style={{ color: "#61DAFB" }} /> }
+                { name: "React", icon: <SiReact className="w-6 h-6" style={{ color: "#61DAFB" }} /> },
+                { name: "Tailwind CSS", icon: <SiTailwindcss className="w-6 h-6" style={{ color: "#38BDF8" }} /> },
+                { name: "Offline PWA", icon: <SiPwa className="w-6 h-6" style={{ color: "#5A5EE6" }} /> }
             ]
         },
         {
@@ -71,12 +90,15 @@ const Skills = () => {
         },
         {
             category: "devops",
-            name: "DevOps & Cloud",
+            name: "DevOps, Cloud & Homelab",
             icon: <FaCloud className="w-6 h-6 text-yellow-400" />,
             items: [
                 { name: "Docker", icon: <SiDocker className="w-6 h-6" style={{ color: "#2496ED" }} /> },
                 { name: "Kubernetes", icon: <SiKubernetes className="w-6 h-6" style={{ color: "#326CE5" }} /> },
                 { name: "AWS", icon: <FaAws className="w-6 h-6" style={{ color: "#FF9900" }} /> },
+                { name: "Cloudflare Tunnels", icon: <SiCloudflare className="w-6 h-6" style={{ color: "#F38020" }} /> },
+                { name: "Caddy Auth Proxy", icon: <SiCaddy className="w-6 h-6" style={{ color: "#22C55E" }} /> },
+                { name: "Home Assistant", icon: <SiHomeassistant className="w-6 h-6" style={{ color: "#41BDF5" }} /> },
                 { name: "Linux", icon: <SiLinux className="w-6 h-6" style={{ color: "#FCC624" }} /> },
                 { name: "Ubuntu", icon: <SiUbuntu className="w-6 h-6" style={{ color: "#E95420" }} /> }
             ]

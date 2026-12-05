@@ -17,24 +17,20 @@ function AboutMe() {
     if (!video) return;
 
     const handleLoadStart = () => {
-      console.log('Video loading started');
       setVideoError(false);
     };
 
     const handleLoadedData = () => {
-      console.log('Video loaded successfully');
       setIsVideoLoaded(true);
       setVideoError(false);
     };
 
-    const handleError = (e: Event) => {
-      console.error('Video error:', e);
+    const handleError = () => {
       setVideoError(true);
       setIsVideoLoaded(false);
     };
 
     const handleCanPlay = () => {
-      console.log('Video can play');
       setIsVideoLoaded(true);
     };
 
@@ -104,6 +100,7 @@ function AboutMe() {
       if (animationId) cancelAnimationFrame(animationId);
       video.removeEventListener('loadstart', handleLoadStart);
       video.removeEventListener('loadeddata', handleLoadedData);
+      video.removeEventListener('loadedmetadata', startAnimation);
       video.removeEventListener('error', handleError);
       video.removeEventListener('canplay', handleCanPlay);
     };
@@ -195,9 +192,7 @@ function AboutMe() {
                   preload="metadata"
                   crossOrigin="anonymous"
                 >
-                  {/* WebM format (better compression, modern browsers) */}
-                  <source src="/PortfolyoVideo.webm" type="video/webm; codecs=vp9,opus" />
-                  {/* MP4 format (Safari and older browsers) */}
+                  {/* MP4 format */}
                   <source src="/PortfolyoVideo.mp4" type="video/mp4; codecs=avc1.42E01E, mp4a.40.2" />
                   <source src="/PortfolyoVideo.mp4" type="video/mp4" />
                   Your browser does not support the video tag.

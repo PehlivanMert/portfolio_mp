@@ -164,7 +164,7 @@ const Contact = () => {
                 {/* Location */}
                 <div className="flex items-center justify-center gap-3 sm:gap-4 text-gray-300 pt-6 sm:pt-8 border-t border-white/10">
                   <FaMapMarkerAlt className="text-xl sm:text-2xl text-blue-400" />
-                  <span className="text-sm sm:text-base">Istanbul, Turkey</span>
+                  <span className="text-sm sm:text-base">Didim, Aydın, Turkey</span>
                 </div>
 
               </div>

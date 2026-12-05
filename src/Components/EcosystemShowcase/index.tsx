@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { FaBookOpen, FaCloudSun, FaRoute, FaMusic, FaExternalLinkAlt } from "react-icons/fa";
+import { FaBookOpen, FaCloudSun, FaRoute, FaMusic, FaBookReader, FaShieldAlt, FaExternalLinkAlt } from "react-icons/fa";
 import { SiCloudflare } from "react-icons/si";
 
 interface CompanionService {
@@ -26,56 +26,86 @@ const services: CompanionService[] = [
     version: "v9.3.4",
     domain: "okur.mertpehlivan.co.uk",
     url: "https://okur.mertpehlivan.co.uk",
-    badge: "7/24 Canlı",
+    badge: "24/7 Live",
     badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
     icon: FaBookOpen,
     iconBg: "bg-emerald-500/10",
     iconColor: "text-emerald-400",
-    description: "Kişisel kitap takip ve edebiyat ekosistemi. Jetpack Glance Android widget'ları, Cloudflare Workers AI edebi analiz ve offline PWA.",
+    description: "Personal library & reading OS with Boox E-Ink optimization, Jetpack Glance Android widgets, Workers AI literature insights, and offline PWA sync.",
     techTags: ["PWA", "Android", "Workers AI", "Edge"],
     protocol: "HTTP/3 • TLS 1.3"
   },
   {
-    id: "weather",
-    name: "Dinamik Hava Durumu",
-    domain: "weather.mertpehlivan.co.uk",
-    url: "https://weather.mertpehlivan.co.uk",
-    badge: "7/24 Canlı",
-    badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/40",
-    icon: FaCloudSun,
-    iconBg: "bg-blue-500/10",
-    iconColor: "text-blue-400",
-    description: "4 Büyük Model (ECMWF IFS, DWD ICON, NOAA GFS, CMC GEM) ağırlıklı konsensüs tahmin motoru ve anlık saatlik hava radarı.",
-    techTags: ["Multi-Model", "ECMWF & ICON", "Edge Worker", "PWA"],
-    protocol: "Cloudflare Edge"
+    id: "kavita",
+    name: "Mert Reading Hub (Kavita)",
+    version: "PWA",
+    domain: "read.mertpehlivan.co.uk",
+    url: "https://read.mertpehlivan.co.uk",
+    badge: "Live Edge Proxy",
+    badgeColor: "bg-teal-500/20 text-teal-300 border-teal-500/40",
+    icon: FaBookReader,
+    iconBg: "bg-teal-500/10",
+    iconColor: "text-teal-300",
+    description: "Custom Node.js reverse proxy & obsidian responsive PWA skin serving 1,100+ chronologically ordered Star Wars comics & books with zero-cache bypass.",
+    techTags: ["Node.js Proxy", "Kavita", "Responsive PWA", "No-Store Edge"],
+    protocol: "Cloudflare Tunnel"
   },
   {
     id: "gezi",
-    name: "Orta Avrupa Canlı Seyahat Paneli",
+    name: "Travel OS & Route Portal",
+    version: "v2.0",
     domain: "gezi.mertpehlivan.co.uk",
     url: "https://gezi.mertpehlivan.co.uk",
-    badge: "7/24 Canlı",
+    badge: "24/7 Live",
     badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/40",
     icon: FaRoute,
     iconBg: "bg-amber-500/10",
     iconColor: "text-amber-400",
-    description: "Viyana, Prag ve Budapeşte için 10 Altın Boyut Denetimli, OSRM yaya GPS rotaları ve doğrulanmış menü fiyatlı interaktif gezi paneli.",
-    techTags: ["Leaflet GPS", "Fact-Checker", "OSRM", "Zero Drift"],
-    protocol: "Custom Domain Edge"
+    description: "Local-first React 19 + IndexedDB travel platform with forensic multi-currency budget telemetry, 33-entry official cultural guide, and OSRM walking TSP.",
+    techTags: ["React 19", "Dexie DB", "Leaflet GPS", "OSRM TSP"],
+    protocol: "Cloudflare Pages"
+  },
+  {
+    id: "weather",
+    name: "Dynamic Weather PWA",
+    domain: "weather.mertpehlivan.co.uk",
+    url: "https://weather.mertpehlivan.co.uk",
+    badge: "24/7 Live",
+    badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/40",
+    icon: FaCloudSun,
+    iconBg: "bg-blue-500/10",
+    iconColor: "text-blue-400",
+    description: "Multi-model ensemble forecasting portal combining ECMWF IFS, DWD ICON, NOAA GFS & CMC GEM with hourly vector animations and iPhone Dynamic Island fit.",
+    techTags: ["Multi-Model", "ECMWF & ICON", "Edge Worker", "PWA"],
+    protocol: "Cloudflare Edge"
   },
   {
     id: "clementine",
     name: "Clementine Web Remote",
     domain: "clementine.mertpehlivan.co.uk",
     url: "https://clementine.mertpehlivan.co.uk",
-    badge: "Hibrit Tünel",
+    badge: "Hybrid Tunnel",
     badgeColor: "bg-purple-500/20 text-purple-400 border-purple-500/40",
     icon: FaMusic,
     iconBg: "bg-purple-500/10",
     iconColor: "text-purple-400",
-    description: "Linux Clementine müzik çalar için Cloudflare Argo Tüneli, gerçek zamanlı WebSocket köprüsü ve PC kapalıyken otomatik Standby geçidi.",
-    techTags: ["WebSocket", "Argo Tunnel", "Standby UI", "Hi-Res"],
-    protocol: "Zero Trust Tünel"
+    description: "Real-time FastAPI WebSocket bridge for desktop Hi-Res FLAC playback with automatic Linux D-Bus watcher and serverless Standby failover.",
+    techTags: ["FastAPI", "WebSocket", "D-Bus", "Hi-Res FLAC"],
+    protocol: "Zero-Trust Tunnel"
+  },
+  {
+    id: "komuta",
+    name: "Mert Komuta (Homelab Control)",
+    domain: "home.mertpehlivan.co.uk",
+    url: "https://home.mertpehlivan.co.uk",
+    badge: "Zero-Trust Protected",
+    badgeColor: "bg-indigo-500/20 text-indigo-300 border-indigo-500/40",
+    icon: FaShieldAlt,
+    iconBg: "bg-indigo-500/10",
+    iconColor: "text-indigo-300",
+    description: "HMAC-gated homelab telemetry & hardware command center managing ROG thermal/PPT profiles, 14 Docker containers, Wi-Fi AP Hotspot, and APT maintenance.",
+    techTags: ["Caddy Auth", "Python Daemon", "14 Containers", "ROG Control"],
+    protocol: "HMAC Cookie + TLS"
   }
 ];
 
@@ -92,17 +122,17 @@ export const EcosystemShowcase: React.FC = () => {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold mb-3">
             <SiCloudflare className="text-orange-400 text-sm" />
-            <span>Cloudflare Edge & Serverless Architecture</span>
+            <span>Cloudflare Edge & Self-Hosted Infrastructure</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 tracking-tight">
-            Bulut & Uç Bilişim Ekosistemi
+            Live Cloud & Edge Ecosystem
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
-            Mert Pehlivan alan adı altında küresel edge ağında 7/24 kesintisiz çalışan canlı mikro servisler ve companion sistemler.
+            Production microservices, local-first PWAs, and Zero-Trust tunneled homelab portals running 24/7 under mertpehlivan.co.uk.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
@@ -114,7 +144,7 @@ export const EcosystemShowcase: React.FC = () => {
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
                 className="group relative flex flex-col justify-between p-6 rounded-2xl bg-[#23234a]/80 backdrop-blur-md border border-[#5A5EE6]/30 hover:border-purple-400/60 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/10 hover:-translate-y-1.5"
               >
                 {/* Header: Icon + Status Badge */}
@@ -167,7 +197,7 @@ export const EcosystemShowcase: React.FC = () => {
                   <div className="flex items-center justify-between text-xs text-gray-400 pt-1">
                     <span className="text-[11px] font-mono text-gray-400">{service.protocol}</span>
                     <span className="inline-flex items-center gap-1 text-purple-400 font-medium group-hover:translate-x-1 transition-transform">
-                      <span>Aç</span>
+                      <span>Open</span>
                       <FaExternalLinkAlt className="text-[10px]" />
                     </span>
                   </div>

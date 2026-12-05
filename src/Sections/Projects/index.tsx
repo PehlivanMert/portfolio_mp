@@ -4,7 +4,7 @@ import "./styles.css";
 import { useStaggerAnimation } from "../../hooks/useScrollAnimation";
 import waveHaikeiProjects from "../../Assets/wallpapers/wave-haikei-projects.svg";
 import { projectsData } from "../../Data/index";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 
 const Projects = () => {
@@ -23,29 +23,14 @@ const Projects = () => {
     baseDelay: 0.1
   });
 
-  // filteredProjects değiştiğinde animasyonları yeniden tetikle
-  useEffect(() => {
-    if (projectsRef.current) {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            // Animasyonları yeniden tetikle
-          }
-        },
-        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-      );
-      observer.observe(projectsRef.current);
-      return () => observer.disconnect();
-    }
-  }, [filteredProjects.length]);
-
   const categories = [
     { id: "all", name: "All Projects" },
-    { id: "ai & automation", name: "AI & Automation" },
-    { id: "web app", name: "Web & Mobile Apps" },
+    { id: "ai & automation", name: "AI, ML & Automation" },
+    { id: "web app", name: "Web & PWA" },
+    { id: "homelab", name: "Homelab & Systems" },
     { id: "microservices", name: "Microservices" },
     { id: "monolithic", name: "Monolithic" },
-    { id: "3d printing", name: "3D Printing & Hardware" }
+    { id: "3d printing", name: "3D & CAD Fabrication" }
   ];
 
   const openModal = (project: any) => {
@@ -201,23 +186,15 @@ const Projects = () => {
                     </a>
                   )}
                 </div>
-                {selectedProject.title === "Redis Cache Example" ? (
+                {typeof selectedProject.github === "string" &&
+                  selectedProject.github.replace(/\/$/, "").split("/").length >= 5 && (
                   <div className="flex justify-end mt-4 sm:mt-8">
                     <a
-                      href="https://github.com/PehlivanMert/redis-cache/blob/main/Readme.md"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="github-readme-btn flex items-center gap-2 px-3 sm:px-4 py-2 bg-blue-500 text-white rounded-full text-sm sm:text-base font-medium shadow-lg transition-all duration-300 relative overflow-hidden"
-                    >
-                      <FaBookOpen />
-                      <span>GitHub README</span>
-                      <span className="github-readme-glow" />
-                    </a>
-                  </div>
-                ) : (
-                  <div className="flex justify-end mt-4 sm:mt-8">
-                    <a
-                      href={selectedProject.github.replace(/(\.git)?$/, '/blob/main/README.md')}
+                      href={
+                        selectedProject.title === "Redis Cache Example"
+                          ? "https://github.com/PehlivanMert/redis-cache/blob/main/Readme.md"
+                          : selectedProject.github.replace(/(\.git)?$/, '/blob/main/README.md')
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       className="github-readme-btn flex items-center gap-2 px-3 sm:px-4 py-2 bg-blue-500 text-white rounded-full text-sm sm:text-base font-medium shadow-lg transition-all duration-300 relative overflow-hidden"

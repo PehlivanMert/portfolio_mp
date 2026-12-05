@@ -18,20 +18,12 @@ const Education = () => {
     ];
 
     const getEducationIcon = (organization: string) => {
-        switch (organization.toLowerCase()) {
-            case "patika.dev":
-                return <FaCode className="w-6 h-6 text-blue-400" />;
-            case "patika.dev - getir":
-                return <FaCode className="w-6 h-6 text-blue-400" />;
-            case "rise in":
-                return <FaLaptopCode className="w-6 h-6 text-purple-400" />;
-            case "anadolu üniversitesi":
-                return <FaUniversity className="w-6 h-6 text-green-400" />;
-            case "balıkesir üniversitesi":
-                return <MdSchool className="w-6 h-6 text-yellow-400" />;
-            default:
-                return <FaGraduationCap className="w-6 h-6 text-blue-400" />;
-        }
+        const org = organization.toLowerCase();
+        if (org.includes("patika")) return <FaCode className="w-6 h-6 text-blue-400" />;
+        if (org.includes("rise")) return <FaLaptopCode className="w-6 h-6 text-purple-400" />;
+        if (org.includes("anadolu")) return <FaUniversity className="w-6 h-6 text-green-400" />;
+        if (org.includes("balıkesir") || org.includes("balikesir")) return <MdSchool className="w-6 h-6 text-yellow-400" />;
+        return <FaGraduationCap className="w-6 h-6 text-blue-400" />;
     };
 
     const toggleExpanded = (itemId: string) => {
@@ -47,24 +39,14 @@ const Education = () => {
     };
 
     const getCertificateIcon = (organization: string) => {
-        switch (organization.toLowerCase()) {
-            case "udemy":
-                return <SiUdemy className="w-6 h-6 text-purple-400" />;
-            case "linkedin":
-                return <SiLinkedin className="w-6 h-6 text-blue-400" />;
-            case "kodluyoruz":
-                return <FaCode className="w-6 h-6 text-red-400" />;
-            case "osd - otomotiv sanayii derneği":
-                return <FaAward className="w-6 h-6 text-yellow-400" />;
-            case "rise in":
-                return <FaLaptopCode className="w-6 h-6 text-purple-400" />;
-            case "patika.dev":
-                return <FaCode className="w-6 h-6 text-blue-400" />;
-            case "patika.dev - getir":
-                return <FaCode className="w-6 h-6 text-blue-400" />;
-            default:
-                return <FaCertificate className="w-6 h-6 text-blue-400" />;
-        }
+        const org = organization.toLowerCase();
+        if (org.includes("udemy")) return <SiUdemy className="w-6 h-6 text-purple-400" />;
+        if (org.includes("linkedin")) return <SiLinkedin className="w-6 h-6 text-blue-400" />;
+        if (org.includes("kodluyoruz")) return <FaCode className="w-6 h-6 text-red-400" />;
+        if (org.includes("osd")) return <FaAward className="w-6 h-6 text-yellow-400" />;
+        if (org.includes("rise")) return <FaLaptopCode className="w-6 h-6 text-purple-400" />;
+        if (org.includes("patika")) return <FaCode className="w-6 h-6 text-blue-400" />;
+        return <FaCertificate className="w-6 h-6 text-blue-400" />;
     };
 
     // Education için stagger

@@ -91,14 +91,14 @@ const formatLocalDate = (d: Date): string => {
 };
 
 const DEFAULT_LANGUAGE_BREAKDOWN = [
-    { name: 'Java', value: 46 },
-    { name: 'TypeScript', value: 28 },
-    { name: 'Python', value: 14 },
+    { name: 'Java', value: 42 },
+    { name: 'TypeScript', value: 29 },
+    { name: 'Python', value: 17 },
     { name: 'HTML/CSS', value: 7 },
     { name: 'Shell / Other', value: 5 }
 ];
-const DEFAULT_LINES_OF_CODE = 168450;
-const DEFAULT_PROJECT_COUNT = 24;
+const DEFAULT_LINES_OF_CODE = 186400;
+const DEFAULT_PROJECT_COUNT = 28;
 
 // Katkı seviyeleri için type tanımı
 type ContributionLevel = 'NONE' | 'LOW' | 'MEDIUM_LOW' | 'MEDIUM_HIGH' | 'HIGH';
@@ -490,8 +490,8 @@ const Statistics = () => {
                         <div className="flex items-center justify-center mb-4">
                             <FaServer className="text-4xl text-red-400" />
                         </div>
-                        <h3 className="text-2xl font-bold text-white text-center mb-2">10+</h3>
-                        <p className="text-gray-400 text-center">APIs Developed</p>
+                        <h3 className="text-2xl font-bold text-white text-center mb-2">18+</h3>
+                        <p className="text-gray-400 text-center">APIs & Daemons Built</p>
                     </motion.div>
                 </div>
 

@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
-import { FaJava, FaDatabase, FaServer, FaDocker, FaAws } from "react-icons/fa";
-import { SiSpringboot, SiKubernetes, SiElasticsearch, SiQuarkus, SiApachekafka } from "react-icons/si";
-import { BsBox } from "react-icons/bs";
+import { FaJava, FaDatabase, FaServer, FaDocker, FaAws, FaRobot } from "react-icons/fa";
+import { SiSpringboot, SiKubernetes, SiQuarkus, SiApachekafka, SiPython, SiCloudflare } from "react-icons/si";
 import layeredWavesHero from "../../Assets/wallpapers/layered-waves-haikei-hero.svg";
 
 const Hero = () => {
@@ -50,15 +49,16 @@ const Hero = () => {
   const skills = [
     { icon: FaJava, name: "Java", color: "text-purple-400" },
     { icon: SiSpringboot, name: "Spring Boot", color: "text-green-400" },
-    { icon: FaDatabase, name: "Database", color: "text-pink-400" },
-    { icon: FaServer, name: "Backend", color: "text-purple-400" },
-    { icon: FaDocker, name: "Docker", color: "text-pink-400" },
-    { icon: SiKubernetes, name: "Kubernetes", color: "text-purple-400" },
-    { icon: FaAws, name: "AWS", color: "text-pink-400" },
+    { icon: SiPython, name: "Python", color: "text-blue-400" },
+    { icon: FaRobot, name: "AI & ML", color: "text-pink-400" },
+    { icon: SiCloudflare, name: "Cloudflare Edge", color: "text-orange-400" },
+    { icon: FaDatabase, name: "Databases", color: "text-emerald-400" },
+    { icon: FaServer, name: "Microservices", color: "text-purple-400" },
+    { icon: FaDocker, name: "Docker", color: "text-sky-400" },
+    { icon: SiKubernetes, name: "Kubernetes", color: "text-blue-400" },
+    { icon: FaAws, name: "AWS", color: "text-amber-400" },
     { icon: SiApachekafka, name: "Kafka", color: "text-purple-400" },
-    { icon: SiElasticsearch, name: "Elasticsearch", color: "text-purple-400" },
     { icon: SiQuarkus, name: "Quarkus", color: "text-pink-400" },
-    { icon: BsBox, name: "Micronaut", color: "text-purple-400" },
   ];
 
   return (
@@ -132,7 +132,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 2.5 }}
           className="text-gray-400 max-w-2xl mx-auto mt-6 sm:mt-8 text-center px-4"
         >
-          As a dedicated professional committed to developing robust and scalable applications with Java, I specialize in backend development, database management, and system architecture. In each domain, I strive to deliver high-quality, impactful solutions that meet business needs and contribute to technological excellence.
+          As a dedicated Full-Stack, Java & AI Systems Developer, I architect and ship resilient distributed backends, offline-first PWAs, local ONNX machine learning pipelines, and self-hosted Cloudflare Edge infrastructure built for reliability and speed.
         </motion.p>
       </div>
       {/* Alt arka plan SVG */}
